@@ -1,1 +1,19 @@
-Welcome to the pdf-text-extraction wiki!
+# pdf-text-extraction
+
+A command line tool that converts PDF files to Markdown using AI-powered OCR. Each page is extracted as text, diagrams are saved as separate images, and tables are rendered as Markdown tables — all combined into a single `.md` file.
+
+## Features
+
+- Extracts text from any PDF using `qwen2.5-vl` vision model via Ollama
+- Detects and saves diagrams as image files with Markdown references
+- Renders tables as Markdown table syntax
+- Distributes OCR across multiple Ollama instances in parallel
+- Resumes interrupted processing without re-doing completed pages
+
+## Pages
+
+- [Getting Started](Getting-Started) — prerequisites, installation, setup
+- [Usage](Usage) — running the tool, options, output location
+- [Configuration](Configuration) — `ollama.json` schema, model selection, performance tuning
+- [Output Format](Output-Format) — directory structure, Markdown format, diagram references
+- [Error Codes](Error-Codes) — exit codes and how to resolve each error
