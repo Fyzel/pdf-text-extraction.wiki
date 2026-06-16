@@ -8,7 +8,7 @@ The tool searches for `ollama.json` in this order:
 
 1. Same directory as the PDF file being processed
 2. Project directory (where `main.py` lives)
-3. Built-in default: `http://localhost:11434` with model `qwen2.5-vl:7b`
+3. Built-in default: `http://localhost:11434` with model `qwen2.5vl:7b`
 
 ## Schema
 
@@ -16,8 +16,8 @@ The tool searches for `ollama.json` in this order:
 {
   "max_render_workers": 4,
   "instances": [
-    { "url": "http://host-a:11434", "model": "qwen2.5-vl:32b" },
-    { "url": "http://host-b:11434", "model": "qwen2.5-vl:7b" }
+    { "url": "http://host-a:11434", "model": "qwen2.5vl:32b" },
+    { "url": "http://host-b:11434", "model": "qwen2.5vl:7b" }
   ]
 }
 ```
@@ -29,14 +29,14 @@ The tool searches for `ollama.json` in this order:
 | `max_render_workers` | No | All CPU cores | Maximum parallel processes for PDF-to-JPEG rendering |
 | `instances` | Yes | localhost fallback | List of Ollama instances to use for OCR |
 | `instances[].url` | Yes | — | Base URL of the Ollama instance |
-| `instances[].model` | No | `qwen2.5-vl:7b` | Model to use on this specific instance |
+| `instances[].model` | No | `qwen2.5vl:7b` | Model to use on this specific instance |
 
 ## Model Selection
 
 | Available memory | Recommended model | Notes |
 |-----------------|-------------------|-------|
-| ~16GB VRAM | `qwen2.5-vl:7b` | Fast throughput, good accuracy |
-| ≥20GB (unified or VRAM) | `qwen2.5-vl:32b` | Higher accuracy on complex or dense pages |
+| ~16GB VRAM | `qwen2.5vl:7b` | Fast throughput, good accuracy |
+| ≥20GB (unified or VRAM) | `qwen2.5vl:32b` | Higher accuracy on complex or dense pages |
 
 Different instances can run different model sizes. A host with more memory can run the larger model while a second host runs the smaller model — the tool distributes pages across both concurrently.
 
@@ -57,9 +57,9 @@ Add more entries to `instances` to increase OCR throughput. Each instance gets i
 ```json
 {
   "instances": [
-    { "url": "http://host-a:11434", "model": "qwen2.5-vl:32b" },
-    { "url": "http://host-b:11434", "model": "qwen2.5-vl:7b" },
-    { "url": "http://host-c:11434", "model": "qwen2.5-vl:7b" }
+    { "url": "http://host-a:11434", "model": "qwen2.5vl:32b" },
+    { "url": "http://host-b:11434", "model": "qwen2.5vl:7b" },
+    { "url": "http://host-c:11434", "model": "qwen2.5vl:7b" }
   ]
 }
 ```

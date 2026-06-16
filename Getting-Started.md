@@ -6,16 +6,16 @@
 |-------------|---------|-------|
 | Python | 3.14+ | |
 | Ollama | Latest | Must be running before use |
-| `qwen2.5-vl` model | 7b or 32b | Pull via Ollama before first run |
+| `qwen2.5vl` model | 7b or 32b | Pull via Ollama before first run |
 
 ### Pull the Ollama model
 
 ```sh
 # Faster, suitable for most machines with ~16GB VRAM
-ollama pull qwen2.5-vl:7b
+ollama pull qwen2.5vl:7b
 
 # Higher accuracy, requires ~20GB available memory
-ollama pull qwen2.5-vl:32b
+ollama pull qwen2.5vl:32b
 ```
 
 ## Installation
