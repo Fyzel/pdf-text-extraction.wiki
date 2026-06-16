@@ -48,12 +48,18 @@ When the model detects a diagram on a page, the region is cropped from the page 
 ```markdown
 Some surrounding text on the page.
 
-![Diagram](../diagrams/page_003_diagram_1.jpg)
+![Diagram 1](diagrams/page_003_diagram_1.jpg)
 
 More text below the diagram.
 ```
 
-These references are preserved in the combined `my-document.md` output.
+In the combined `my-document.md` output these references are rewritten to be relative to the file's own location. Because the combined file sits alongside the working directory (not inside it), the working-directory name is prepended:
+
+```markdown
+![Diagram 1](my-document/diagrams/page_003_diagram_1.jpg)
+```
+
+This keeps the image links valid when viewing `my-document.md` from its own directory.
 
 Diagram files are named `page_NNN_diagram_M.jpg` where `NNN` is the zero-padded page number and `M` is the diagram index (starting at 1) within that page.
 

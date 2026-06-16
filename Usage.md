@@ -23,12 +23,12 @@ All per-page Markdown files are merged into a single `.md` file in the same dire
 
 A summary is printed on completion:
 ```
-Total pages:          42
-Images rendered:      42
-Images failed:         0
-Pages OCR'd:          41
-Pages OCR failed:      1
-Output:  /path/to/document.md
+Done: /path/to/document.md
+  Pages total:        42
+  Image rendered:     42
+  Image failed:        0
+  OCR succeeded:      41
+  OCR failed:          1
 ```
 
 ## Resuming an Interrupted Run

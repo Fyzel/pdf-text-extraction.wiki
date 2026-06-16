@@ -8,7 +8,7 @@
 pytest tests/
 ```
 
-120 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
+121 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
 
 ### Live tests (real Ollama required)
 
@@ -52,6 +52,16 @@ tests/
     ├── test_pipeline.py     # mocked Ollama
     └── test_pipeline_live.py  # real Ollama (pytest -m live)
 ```
+
+## Cleaning Manual Test Runs
+
+Running `main.py` against the sample PDFs in `tests/data/` leaves generated output behind — a `<stem>/` working directory (`pages/`, `diagrams/`, `state.json`) and a `<stem>.md` combined file for each. Remove it with:
+
+```sh
+bin/clean-test-data
+```
+
+Portable POSIX `sh` — runs under Git Bash (Windows 11), Linux, and macOS. The source PDFs and the checked-in `*-expected.md` fixtures are left untouched.
 
 ## Layers
 
