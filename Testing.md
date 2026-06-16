@@ -8,7 +8,7 @@
 pytest tests/
 ```
 
-147 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
+162 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
 
 ### Live tests (real Ollama required)
 
@@ -80,6 +80,7 @@ Each live test verifies:
 - Correct page count and order in output Markdown
 - No blockquote (`> `) prefixes injected by the model
 - List markup is normalised — output is unchanged when re-run through the list normaliser
+- Tables are well-formed — every Markdown table block has a consistent column count
 - ≥ 85% text similarity against a human-verified expected `.md` file (via `difflib.SequenceMatcher`)
 - For diagram PDFs: diagram directory exists, JPEG files extracted, `![Diagram` references in output, ≥ 75% pixel similarity against a reference image
 

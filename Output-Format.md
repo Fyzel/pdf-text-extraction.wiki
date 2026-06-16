@@ -65,7 +65,7 @@ Diagram files are named `page_NNN_diagram_M.jpg` where `NNN` is the zero-padded 
 
 ## Tables
 
-Tables detected on a page are rendered as Markdown table syntax directly in the text — they are not saved as separate image files:
+Tables are rendered as Markdown table syntax directly in the text — they are not saved as separate image files:
 
 ```markdown
 | Column A | Column B | Column C |
@@ -73,6 +73,10 @@ Tables detected on a page are rendered as Markdown table syntax directly in the 
 | Value 1  | Value 2  | Value 3  |
 | Value 4  | Value 5  | Value 6  |
 ```
+
+For digital (non-scanned) PDFs, tables are read **directly from the PDF** using PyMuPDF's table detection rather than the vision model's transcription. This recovers the true column structure — including any blank leading/corner cells and row-label columns — so the header, separator, and body rows always have a consistent column count. Cells are aligned and padded for readability.
+
+If a page has no machine-detectable table (for example a scanned/image-only page), the tool falls back to the model's own Markdown table output.
 
 ## Lists
 
