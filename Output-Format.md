@@ -43,7 +43,7 @@ Pages that failed OCR are omitted from the combined file. The processing summary
 
 ## Diagrams
 
-When the model detects a diagram on a page, the region is cropped from the page image and saved to the `diagrams/` directory. The per-page Markdown file includes a relative image reference:
+When the model detects a diagram on a page, the figure is cropped and saved to the `diagrams/` directory. The crop bounds come from the PDF's embedded image objects — the exact rectangle where each figure sits on the page — so crops are tight to the figure with no surrounding caption, heading, or body text. (For vector-only figures with no embedded raster image, the model's bounding box is used as a fallback.) The per-page Markdown file includes a relative image reference:
 
 ```markdown
 Some surrounding text on the page.

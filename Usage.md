@@ -16,7 +16,7 @@ The tool runs in three phases:
 Each PDF page is rendered as a JPEG image using all available CPU cores. Progress is saved to `state.json` after each page.
 
 **Phase 2 — OCR**
-Each page image is sent to the configured Ollama instance(s). The model extracts text, identifies diagrams (returning bounding boxes), and recognises tables. If multiple Ollama instances are configured, pages are distributed across them concurrently.
+Each page image is sent to the configured Ollama instance(s). The model extracts text, flags whether the page contains a diagram, and recognises tables. When a diagram is flagged, the figure is cropped at its exact bounds taken from the PDF's embedded image objects (the model's bounding box is only used as a fallback for vector-only figures). If multiple Ollama instances are configured, pages are distributed across them concurrently.
 
 **Phase 3 — Combine**
 All per-page Markdown files are merged into a single `.md` file in the same directory as the original PDF.
