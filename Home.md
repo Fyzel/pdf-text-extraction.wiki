@@ -17,3 +17,4 @@ A command line tool that converts PDF files to Markdown using AI-powered OCR. Ea
 - [Configuration](Configuration) — `ollama.json` schema, model selection, performance tuning
 - [Output Format](Output-Format) — directory structure, Markdown format, diagram references
 - [Error Codes](Error-Codes) — exit codes and how to resolve each error
+- [Testing](Testing) — running the test suite, live tests, test structure
