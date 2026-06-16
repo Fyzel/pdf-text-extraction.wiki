@@ -8,7 +8,7 @@
 pytest tests/
 ```
 
-121 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
+147 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
 
 ### Live tests (real Ollama required)
 
@@ -16,7 +16,7 @@ pytest tests/
 pytest -m live
 ```
 
-4 end-to-end tests that run the full pipeline against real PDFs using an actual `qwen2.5vl:7b` instance. These are skipped automatically if no Ollama instance is reachable.
+6 end-to-end tests that run the full pipeline against real PDFs using an actual `qwen2.5vl:7b` instance. These are skipped automatically if no Ollama instance is reachable.
 
 To run everything:
 
@@ -79,6 +79,7 @@ Each live test verifies:
 - Exit code 0
 - Correct page count and order in output Markdown
 - No blockquote (`> `) prefixes injected by the model
+- List markup is normalised — output is unchanged when re-run through the list normaliser
 - ≥ 85% text similarity against a human-verified expected `.md` file (via `difflib.SequenceMatcher`)
 - For diagram PDFs: diagram directory exists, JPEG files extracted, `![Diagram` references in output, ≥ 75% pixel similarity against a reference image
 
