@@ -8,7 +8,7 @@
 pytest tests/
 ```
 
-174 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
+Unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
 
 ### Live tests (real Ollama required)
 
@@ -16,7 +16,7 @@ pytest tests/
 pytest -m live
 ```
 
-6 end-to-end tests that run the full pipeline against real PDFs using an actual `qwen2.5vl:7b` instance. These are skipped automatically if no Ollama instance is reachable.
+End-to-end tests that run the full pipeline against real PDFs using an actual `qwen2.5vl:7b` instance. These are skipped automatically if no Ollama instance is reachable.
 
 To run everything:
 
