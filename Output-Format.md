@@ -41,6 +41,13 @@ More text continuing on page two.
 
 Pages that failed OCR are omitted from the combined file. The processing summary printed at the end of a run lists any skipped pages.
 
+Blank pages are detected before OCR and skipped (no Ollama call). They are still recorded as done and kept in the combined output as an empty page, marked with an HTML comment so page numbering and resume state stay consistent:
+
+```markdown
+--- PAGE 4 ---
+<!-- blank page -->
+```
+
 ## Diagrams
 
 When the model detects a diagram on a page, the figure is cropped and saved to the `diagrams/` directory. The crop bounds come from the PDF's embedded image objects — the exact rectangle where each figure sits on the page — so crops are tight to the figure with no surrounding caption, heading, or body text. (For vector-only figures with no embedded raster image, the model's bounding box is used as a fallback.) The per-page Markdown file includes a relative image reference:

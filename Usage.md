@@ -34,6 +34,8 @@ Each PDF page is rendered as a JPEG image using all available CPU cores. Progres
 **Phase 2 — OCR**
 Each page image is sent to the configured Ollama instance(s). The model extracts text, flags whether the page contains a diagram, and recognises tables. When a diagram is flagged, the figure is cropped at its exact bounds taken from the PDF's embedded image objects (the model's bounding box is only used as a fallback for vector-only figures). If multiple Ollama instances are configured, pages are distributed across them concurrently.
 
+Blank pages are detected before the OCR call and skipped, so no request is sent for them. A page counts as blank when the PDF has no extractable text or vector drawings on it **and** its rendered image is near-uniformly white (which also catches scanned, image-only blank pages). A skipped page is recorded as done and appears in the combined output as an empty page (a `<!-- blank page -->` marker), so resuming and page numbering stay intact.
+
 **Phase 3 — Combine**
 All per-page Markdown files are merged into a single `.md` file in the same directory as the original PDF.
 
