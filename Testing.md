@@ -8,7 +8,7 @@
 pytest tests/
 ```
 
-162 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
+167 tests across unit, integration, and end-to-end layers. All Ollama HTTP calls are mocked — no running instance needed.
 
 ### Live tests (real Ollama required)
 
