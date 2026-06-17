@@ -48,6 +48,19 @@ Blank pages are detected before OCR and skipped (no Ollama call). They are still
 <!-- blank page -->
 ```
 
+## Comments
+
+When the tool is run with `--include-comments`, each page's PDF comment annotations are appended below the page text (and any diagram references) as a `## Comments` section. Each comment lists its author, annotation type, and content:
+
+```markdown
+## Comments
+
+- **Alice** (Text): Please verify this figure against the source data.
+- **Bob** (Highlight): Reword this sentence for clarity.
+```
+
+Only text-bearing annotations are included — sticky notes (`Text`), `FreeText`, and the popup notes attached to `Highlight`, `Underline`, `StrikeOut`, and `Squiggly` markup. Purely visual marks with no note text are ignored. Comments are excluded by default.
+
 ## Diagrams
 
 When the model detects a diagram on a page, the figure is cropped and saved to the `diagrams/` directory. The crop bounds come from the PDF's embedded image objects — the exact rectangle where each figure sits on the page — so crops are tight to the figure with no surrounding caption, heading, or body text. (For vector-only figures with no embedded raster image, the model's bounding box is used as a fallback.) The per-page Markdown file includes a relative image reference:
