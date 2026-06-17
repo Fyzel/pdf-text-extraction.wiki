@@ -8,6 +8,22 @@ python main.py /path/to/document.pdf
 
 The tool processes the PDF and writes output to a directory alongside the original file. See [Output Format](Output-Format) for the full directory structure.
 
+## Command-Line Options
+
+| Argument        | Required | Default | Description                                                                                                                                                                                               |
+|-----------------|----------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `<pdf_path>`    | Yes      | —       | Path to the source PDF.                                                                                                                                                                                   |
+| `--dpi-scale N` | No       | `2.0`   | Page render scale factor (`2.0` ≈ 144 DPI). Higher values give sharper page images and better OCR of small or dense text, at the cost of larger images and slower rendering. Also accepts `--dpi-scale=N`. |
+
+The scale applies to both the full-page renders in Phase 1 and the diagram crops in Phase 2, so figure crops stay at the same resolution as the page.
+
+```sh
+# render at ~288 DPI for clearer capture
+python main.py /path/to/document.pdf --dpi-scale 4
+```
+
+Invalid arguments (missing value, non-numeric, or a value of zero or less) exit with code `1`.
+
 ## What Happens During Processing
 
 The tool runs in three phases:

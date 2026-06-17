@@ -2,16 +2,16 @@
 
 Each exit code maps to exactly one error condition.
 
-| Exit Code | Condition |
-|-----------|-----------|
-| 0 | Success |
-| 1 | Missing PDF path argument |
-| 2 | PDF file not found |
-| 3 | PDF file not readable or inaccessible |
-| 4 | No Ollama instances reachable |
-| 5 | All pages failed image rendering |
-| 6 | All pages failed OCR processing |
-| 7 | Output file write error |
+| Exit Code | Condition                                           |
+|-----------|-----------------------------------------------------|
+| 0         | Success                                             |
+| 1         | Missing PDF path, or invalid command-line arguments |
+| 2         | PDF file not found                                  |
+| 3         | PDF file not readable or inaccessible               |
+| 4         | No Ollama instances reachable                       |
+| 5         | All pages failed image rendering                    |
+| 6         | All pages failed OCR processing                     |
+| 7         | Output file write error                             |
 
 ---
 
@@ -21,13 +21,14 @@ Processing completed. The combined Markdown file has been written.
 
 ---
 
-## Exit 1 — Missing PDF path argument
+## Exit 1 — Missing PDF path or invalid arguments
 
-**Cause:** No file path was supplied to the command.
+**Cause:** No file path was supplied, or an option was malformed — e.g. `--dpi-scale` with a missing, non-numeric, or non-positive value.
 
-**Fix:**
+**Fix:** Supply a PDF path and valid options:
 ```sh
 python main.py /path/to/document.pdf
+python main.py /path/to/document.pdf --dpi-scale 4
 ```
 
 ---
