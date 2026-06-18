@@ -68,6 +68,16 @@ When the tool is run with `--include-comments`, each page's PDF comment annotati
 
 Only text-bearing annotations are included — sticky notes (`Text`), `FreeText`, and the popup notes attached to `Highlight`, `Underline`, `StrikeOut`, and `Squiggly` markup. Purely visual marks with no note text are ignored. Comments are excluded by default.
 
+## Hyperlinks
+
+When the tool is run with `--include-links`, the page's embedded URI hyperlinks are read directly from the PDF and the plain anchor text is rewritten in place as a Markdown link:
+
+```markdown
+See the [project documentation](https://example.com/docs) for details.
+```
+
+The URL lives in the PDF's link objects rather than the rendered pixels, so the vision model never sees it — reading the links from the PDF recovers the target. Only external URI links (http/https/mailto/…) are applied; internal page jumps are skipped, since per-page Markdown files have no stable cross-page target. Anchor text inside fenced code, table rows, and existing Markdown links is left untouched, and special characters in the anchor (`[`, `]`) or URL (`(`, `)`) are escaped so the output stays valid Markdown — e.g. a Wikipedia URL such as `https://en.wikipedia.org/wiki/Foo_(bar)` keeps an intact destination. Links are excluded by default.
+
 ## Diagrams
 
 When the model detects a diagram on a page, the figure is cropped and saved to the `diagrams/` directory. The crop bounds come from the PDF's embedded image objects — the exact rectangle where each figure sits on the page — so crops are tight to the figure with no surrounding caption, heading, or body text. (For vector-only figures with no embedded raster image, the model's bounding box is used as a fallback.) The per-page Markdown file includes a relative image reference:
