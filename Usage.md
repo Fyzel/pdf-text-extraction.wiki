@@ -77,6 +77,8 @@ python main.py /path/to/document.pdf
 
 The tool reads `state.json` in the output directory and skips pages already completed. If processing was fully completed on a previous run, it exits immediately and prints the output path.
 
+Before resuming, the existing `state.json` is validated against the current PDF: its stored path and page count must match. If they don't — for example the PDF was replaced or edited since the prior run, or a `state.json` from a different document is present — the run fails fast with [Exit Code 8](Error-Codes#exit-8-statejson-does-not-match-the-current-pdf) rather than risking a crash or processing the wrong document. Remove the working directory to start fresh.
+
 ## Re-running Specific Pages
 
 If a few pages came out wrong — bad OCR, a missed diagram, a malformed table — you can reprocess just those pages without re-running the whole document. Pass `--rerun-pages` with a comma-separated list of page numbers and/or inclusive `N-M` ranges:
@@ -96,6 +98,7 @@ Pages already processed and not listed are left untouched and reused as-is.
 Notes:
 
 - Requires an existing `state.json` — the page must have been processed in a prior run. Running `--rerun-pages` with no prior run exits with code `1`.
+- The existing `state.json` must match the current PDF (same path and page count); a mismatch exits with code `8`. See [Resuming an Interrupted Run](#resuming-an-interrupted-run).
 - Page numbers outside the document's range are skipped with a warning; the valid pages still run. If none are valid, the command exits with code `1`.
 - Each rerun creates its own `_archive/vN/` version, so repeated reruns never overwrite earlier archives.
 

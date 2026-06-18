@@ -2,16 +2,17 @@
 
 Each exit code maps to exactly one error condition.
 
-| Exit Code | Condition                                           |
-|-----------|-----------------------------------------------------|
-| 0         | Success                                             |
-| 1         | Missing PDF path, or invalid command-line arguments |
-| 2         | PDF file not found                                  |
-| 3         | PDF file not readable or inaccessible               |
-| 4         | No Ollama instances reachable                       |
-| 5         | All pages failed image rendering                    |
-| 6         | All pages failed OCR processing                     |
-| 7         | Output file write error                             |
+| Exit Code | Condition                                                        |
+|-----------|------------------------------------------------------------------|
+| 0         | Success                                                          |
+| 1         | Missing PDF path, or invalid command-line arguments              |
+| 2         | PDF file not found                                               |
+| 3         | PDF file not readable or inaccessible                            |
+| 4         | No Ollama instances reachable                                    |
+| 5         | All pages failed image rendering                                 |
+| 6         | All pages failed OCR processing                                  |
+| 7         | Output file write error                                          |
+| 8         | `state.json` does not match the current PDF (path or page count) |
 
 ---
 
@@ -118,3 +119,19 @@ Partial OCR failures (some pages succeed, some fail) are non-fatal — failed pa
 3. Ensure no other process has the output `.md` file locked open
 
 Per-page `.md` file write failures during Phase 2 are non-fatal and do not trigger this exit code — only the final combine step failing produces Exit 7.
+
+---
+
+## Exit 8 — `state.json` does not match the current PDF
+
+**Cause:** An existing `state.json` in the working directory describes a different document than the one being processed — either its stored PDF path differs, or its page count no longer matches (e.g. the PDF was replaced or edited since the prior run). Continuing would risk a `KeyError` while resuming/re-running or reprocessing the wrong document, so the run fails fast instead.
+
+**Fix:** Start a fresh run by removing the stale state and its working directory:
+```sh
+# macOS / Linux
+rm -rf /path/to/document/
+
+# Windows (PowerShell)
+Remove-Item -Recurse -Force "C:\path\to\document\"
+```
+Then re-run `python main.py /path/to/document.pdf`. This affects both normal resume and `--rerun-pages`, since both validate `state.json` against the current PDF at startup.
