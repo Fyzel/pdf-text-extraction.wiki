@@ -23,12 +23,13 @@ Processing completed. The combined Markdown file has been written.
 
 ## Exit 1 — Missing PDF path or invalid arguments
 
-**Cause:** No file path was supplied, or an option was malformed — e.g. `--dpi-scale` with a missing, non-numeric, or non-positive value.
+**Cause:** No file path was supplied, or an option was malformed — e.g. `--dpi-scale` with a missing, non-numeric, or non-positive value, or `--rerun-pages` with a malformed spec, no reachable prior `state.json`, or no in-range pages.
 
 **Fix:** Supply a PDF path and valid options:
 ```sh
 python main.py /path/to/document.pdf
 python main.py /path/to/document.pdf --dpi-scale 4
+python main.py /path/to/document.pdf --rerun-pages 3,5,7-9
 ```
 
 ---

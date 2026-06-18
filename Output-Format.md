@@ -16,11 +16,18 @@ Running the tool against `/path/to/my-document.pdf` produces:
     │   ├── page_002.jpg
     │   ├── page_002.md
     │   └── ...
-    └── diagrams/               ← only created if diagrams are detected
-        ├── page_001_diagram_1.jpg
-        ├── page_003_diagram_1.jpg
-        ├── page_003_diagram_2.jpg
-        └── ...
+    ├── diagrams/               ← only created if diagrams are detected
+    │   ├── page_001_diagram_1.jpg
+    │   ├── page_003_diagram_1.jpg
+    │   ├── page_003_diagram_2.jpg
+    │   └── ...
+    └── _archive/               ← only created by --rerun-pages
+        └── v1/                 ← one version per rerun
+            ├── pages/
+            │   └── page_003.jpg, page_003.md
+            ├── diagrams/
+            │   └── page_003_diagram_1.jpg
+            └── my-document.md   ← combined output from before the rerun
 ```
 
 The working directory and all intermediate files are retained after processing. This allows resuming if the run is interrupted and for inspection of per-page output.
@@ -122,6 +129,21 @@ is normalised to a valid nested list:
 ```
 
 Prose, tables, headings, and code are left untouched.
+
+## Archived Artifacts
+
+When you reprocess pages with [`--rerun-pages`](Usage#re-running-specific-pages), the tool does not overwrite the previous output in place. Instead it **moves** the affected files into a versioned archive directory before regenerating them:
+
+```
+my-document/_archive/
+├── v1/          ← first rerun
+│   ├── pages/   ← archived page image(s) and per-page Markdown
+│   ├── diagrams/← archived cropped diagram(s) for those pages
+│   └── my-document.md   ← the combined output as it was before the rerun
+└── v2/          ← second rerun, and so on
+```
+
+Each rerun gets the next sequential `vN` directory, so earlier archives are never clobbered. Only the files for the reprocessed pages are moved — untouched pages stay in `pages/` and `diagrams/`. This preserves the prior output for comparison or error analysis. The archives are kept indefinitely; delete `_archive/` manually if you no longer need them.
 
 ## `state.json`
 

@@ -12,6 +12,7 @@ A command line tool that converts PDF files to Markdown using AI-powered OCR. Ea
 - Optionally extracts PDF comment annotations into a per-page Comments section
 - Distributes OCR across multiple Ollama instances in parallel
 - Resumes interrupted processing without re-doing completed pages
+- Reprocesses specific pages on demand, archiving prior output for comparison
 
 ## Pages
 

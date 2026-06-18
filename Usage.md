@@ -15,6 +15,7 @@ The tool processes the PDF and writes output to a directory alongside the origin
 | `<pdf_path>`         | Yes      | —       | Path to the source PDF.                                                                                                                                                                                   |
 | `--dpi-scale N`      | No       | `2.0`   | Page render scale factor (`2.0` ≈ 144 DPI). Higher values give sharper page images and better OCR of small or dense text, at the cost of larger images and slower rendering. Also accepts `--dpi-scale=N`. |
 | `--include-comments` | No       | off     | Append PDF comment annotations (sticky notes, highlight/underline/strikeout notes, FreeText) to each page as a `## Comments` section. Excluded by default.                                                  |
+| `--rerun-pages SPEC` | No       | —       | Reprocess specific pages from a previous run. `SPEC` is a comma-separated list of page numbers and/or `N-M` ranges, e.g. `3,5,7-9`. The selected pages' artifacts are archived, then regenerated. Also accepts `--rerun-pages=SPEC`. Requires an existing `state.json`. |
 
 The scale applies to both the full-page renders in Phase 1 and the diagram crops in Phase 2, so figure crops stay at the same resolution as the page.
 
@@ -24,9 +25,12 @@ python main.py /path/to/document.pdf --dpi-scale 4
 
 # include PDF reviewer comments in the Markdown output
 python main.py /path/to/document.pdf --include-comments
+
+# reprocess pages 3, 5, and 7–9 from a previous run
+python main.py /path/to/document.pdf --rerun-pages 3,5,7-9
 ```
 
-Invalid arguments (missing value, non-numeric, or a value of zero or less) exit with code `1`.
+Invalid arguments (missing value, non-numeric, or a value of zero or less) exit with code `1`. A malformed `--rerun-pages` spec (non-integer, descending range, or a page below `1`) also exits with code `1`.
 
 ## What Happens During Processing
 
@@ -64,6 +68,28 @@ python main.py /path/to/document.pdf
 ```
 
 The tool reads `state.json` in the output directory and skips pages already completed. If processing was fully completed on a previous run, it exits immediately and prints the output path.
+
+## Re-running Specific Pages
+
+If a few pages came out wrong — bad OCR, a missed diagram, a malformed table — you can reprocess just those pages without re-running the whole document. Pass `--rerun-pages` with a comma-separated list of page numbers and/or inclusive `N-M` ranges:
+
+```sh
+python main.py /path/to/document.pdf --rerun-pages 3,5,7-9
+```
+
+For each selected page the tool:
+
+1. **Archives** the page's existing image, cropped diagrams, and per-page Markdown — plus the combined `.md` output — into a new versioned directory under the working directory (`<stem>/_archive/v1/`, `v2/`, … one per rerun). Files are **moved, not deleted**, so the previous output is preserved for comparison or error analysis. See [Output Format](Output-Format#archived-artifacts) for the layout.
+2. **Resets** those pages' state in `state.json` (clears the image/OCR/diagram flags) and clears the combined-output flag.
+3. **Reprocesses** the selected pages through rendering and OCR, then **reassembles** the full combined `.md`.
+
+Pages already processed and not listed are left untouched and reused as-is.
+
+Notes:
+
+- Requires an existing `state.json` — the page must have been processed in a prior run. Running `--rerun-pages` with no prior run exits with code `1`.
+- Page numbers outside the document's range are skipped with a warning; the valid pages still run. If none are valid, the command exits with code `1`.
+- Each rerun creates its own `_archive/vN/` version, so repeated reruns never overwrite earlier archives.
 
 ## Processing Multiple PDFs
 
