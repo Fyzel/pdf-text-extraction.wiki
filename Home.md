@@ -8,6 +8,7 @@ A command line tool that converts PDF files to Markdown using AI-powered OCR. Ea
 - Detects and saves diagrams as image files with Markdown references
 - Reads tables directly from the PDF and renders them as well-formed Markdown
 - Normalises list markup so nested bullets and numbered lists render correctly
+- Corrects heading levels from the PDF's font hierarchy, and reflows soft-wrapped prose into clean Markdown paragraphs
 - Skips blank pages, avoiding a wasted OCR call on empty pages
 - Optionally extracts PDF comment annotations into a per-page Comments section
 - Distributes OCR across multiple Ollama instances in parallel

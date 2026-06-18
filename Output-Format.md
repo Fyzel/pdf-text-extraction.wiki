@@ -130,6 +130,29 @@ is normalised to a valid nested list:
 
 Prose, tables, headings, and code are left untouched.
 
+## Headings
+
+Heading levels are corrected from the PDF's own structure rather than trusting the model's guess. The distinct heading font sizes across the document are ranked into levels (largest → `#`, next → `##`, and so on), and each page's headings are matched to that ranking:
+
+- A heading the model flattened or mis-ranked (e.g. emitted `#` for a third-level heading) is rewritten at the correct level (`###`).
+- A heading the model missed entirely — left as ordinary text — is promoted to the right level.
+- An ordinary body sentence the model wrongly marked as a heading is demoted back to plain text.
+
+This needs a digital PDF with selectable text. On a scanned/image-only PDF there are no font sizes to rank, so the model's own heading markup is left as-is.
+
+## Paragraphs and Emphasis
+
+The model tends to mirror the PDF's visual line wrapping — breaking one paragraph across several lines — and sometimes wraps a whole paragraph in emphasis markers (`*…*`) that are not real emphasis. Both are cleaned up:
+
+- The soft-wrapped lines of a paragraph are joined back into a single line.
+- Emphasis markers that wrap an entire paragraph are removed; genuine inline emphasis (`a *word* here`) is preserved.
+
+Headings, list items, table rows, blockquotes, and fenced code blocks are never reflowed.
+
+## Text Accuracy
+
+The body text comes from the vision model's OCR, so occasional character-level errors remain — a transposed letter, a dropped comma — especially on dense or low-contrast pages. These are inherent to the model and are not corrected by the tool; raising `--dpi-scale` can help on small text. Structure (headings, lists, tables, paragraphs, diagrams) is corrected as described above.
+
 ## Archived Artifacts
 
 When you reprocess pages with [`--rerun-pages`](Usage#re-running-specific-pages), the tool does not overwrite the previous output in place. Instead it **moves** the affected files into a versioned archive directory before regenerating them:
