@@ -150,6 +150,8 @@ Heading levels are corrected from the PDF's own structure rather than trusting t
 
 This needs a digital PDF with selectable text. On a scanned/image-only PDF there are no font sizes to rank, so the model's own heading markup is left as-is.
 
+Lines inside a fenced code block are left exactly as written, so a `#` comment or a heading-like line in a code sample is never rewritten. Fences are tracked per CommonMark: a block opened by a run of three or more backticks (or tildes) is closed only by a run of the same character that is at least as long and carries no info string, so a different or shorter marker inside the block does not end it early.
+
 ## Paragraphs and Emphasis
 
 The model tends to mirror the PDF's visual line wrapping — breaking one paragraph across several lines — and sometimes wraps a whole paragraph in emphasis markers (`*…*`) that are not real emphasis. Both are cleaned up:
