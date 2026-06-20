@@ -159,7 +159,9 @@ The model tends to mirror the PDF's visual line wrapping — breaking one paragr
 - The soft-wrapped lines of a paragraph are joined back into a single line.
 - Emphasis markers that wrap an entire paragraph are removed; genuine inline emphasis (`a *word* here`) is preserved.
 
-Headings, list items, table rows, blockquotes, and fenced code blocks are never reflowed.
+Table-of-contents and index entries are left alone: a line ending in a page reference (an arabic page number, or a short roman numeral such as `xii` in front matter) is treated as a complete entry and kept on its own line, so a contents page is not collapsed into one running paragraph.
+
+Headings, list items, table rows, blockquotes, fenced code blocks, and table-of-contents entries are never reflowed.
 
 ## Text Accuracy
 
