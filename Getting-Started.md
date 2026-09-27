@@ -43,6 +43,25 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
+### Changing dependencies
+
+Dependencies are managed with [pip-tools](https://github.com/jazzband/pip-tools):
+
+| File | Role |
+|------|------|
+| `requirements.in` | Direct dependencies only — edit this file |
+| `requirements.txt` | Pinned lock file generated from `requirements.in` — do not edit by hand |
+
+To add, remove, or upgrade a package, edit `requirements.in` and regenerate the lock file:
+
+```sh
+pip install pip-tools
+pip-compile --strip-extras requirements.in                          # re-lock, keeping existing pins
+pip-compile --strip-extras --upgrade-package pylint requirements.in # upgrade one package
+```
+
+Commit both files together. Dependabot also re-runs `pip-compile`, so its update PRs only propose versions that satisfy every package's constraints.
+
 ## Configuration
 
 Copy the sample configuration and edit it to point at your Ollama instance:
